@@ -8,6 +8,7 @@ from xml.etree.ElementTree import ParseError
 from app.core.pptx_parser import PptxParser
 from app.models import ExportResult, ExportedMedia
 from app.utils.hash_utils import sha256_bytes
+from app.utils.image_utils import get_image_size
 from app.utils.path_utils import (
     build_export_name,
     default_output_dir,
@@ -72,8 +73,14 @@ class ExportService:
             try:
                 binary = parser.read_media_binary(reference.media_path)
             except KeyError as exc:
-                emit(f"跳过缺失资源: {reference.media_path}")
-                raise ValueError(f"PPTX 中缺少被引用的媒体资源: {reference.media_path}") from exc
+                result.skipped_invalid_references += 1
+                emit(f"跳过无效资源引用: {reference.media_path}")
+                continue
+
+            if self._should_skip_preview_image(reference.media_kind, reference.media_name, binary.data):
+                result.skipped_preview_images += 1
+                emit(f"跳过疑似预览图: {reference.media_name}")
+                continue
 
             digest = sha256_bytes(binary.data)
             if digest in seen_hashes:
@@ -125,7 +132,9 @@ class ExportService:
             f"完成。导出图片 {len(result.exported_images)} 个，"
             f"视频 {len(result.exported_videos)} 个，"
             f"音频 {len(result.exported_audio)} 个，"
-            f"跳过重复 {result.skipped_duplicates} 个。"
+            f"跳过重复 {result.skipped_duplicates} 个，"
+            f"无效引用 {result.skipped_invalid_references} 个，"
+            f"预览图 {result.skipped_preview_images} 个。"
         )
         return result
 
@@ -159,3 +168,19 @@ class ExportService:
         if media_kind == "video":
             return "videos"
         return "audio"
+
+    def _should_skip_preview_image(self, media_kind: str, media_name: str, data: bytes) -> bool:
+        if media_kind != "image":
+            return False
+
+        normalized_name = media_name.lower()
+        preview_markers = ("thumbnail", "thumb", "preview", "poster", "posterframe")
+        if not any(marker in normalized_name for marker in preview_markers):
+            return False
+
+        image_size = get_image_size(data)
+        if image_size is None:
+            return False
+
+        width, height = image_size
+        return max(width, height) <= 512 or (width * height) <= 262144

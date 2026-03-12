@@ -30,6 +30,8 @@ class ExportResult:
     output_dir: Path
     exported_media: list[ExportedMedia] = field(default_factory=list)
     skipped_duplicates: int = 0
+    skipped_invalid_references: int = 0
+    skipped_preview_images: int = 0
     total_references: int = 0
     log_messages: list[str] = field(default_factory=list)
 

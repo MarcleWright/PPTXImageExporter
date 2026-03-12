@@ -108,7 +108,7 @@ class PptxParser:
 
             rel_id = relationship.attrib.get("Id")
             target = relationship.attrib.get("Target")
-            if not rel_id or not target:
+            if not rel_id or not target or self._is_invalid_target(target):
                 continue
 
             relationships[rel_id] = (
@@ -139,3 +139,11 @@ class PptxParser:
         if rel_type.endswith(AUDIO_REL_TYPE_SUFFIX):
             return "audio"
         return None
+
+    def _is_invalid_target(self, target: str) -> bool:
+        normalized = target.strip()
+        if not normalized:
+            return True
+        if normalized.lower() == "null":
+            return True
+        return False
