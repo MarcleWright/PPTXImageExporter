@@ -1,15 +1,15 @@
 Windows Registry Editor Version 5.00
 
-[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptImages]
-@="导出PPT图片"
-"Icon"="\"C:\\Program Files\\PPTXImageExporter\\PPTXImageExporter.exe\""
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptMedia]
+@="Export PPTX Media"
+"Icon"="\"C:\\Program Files\\PPTXMediaExporter\\PPTXMediaExporterCLI.exe\""
 
-[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptImages\command]
-@="\"C:\\Program Files\\PPTXImageExporter\\PPTXImageExporter.exe\" \"%1\""
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptMedia\command]
+@="\"C:\\Program Files\\PPTXMediaExporter\\PPTXMediaExporterCLI.exe\" \"%1\""
 
-[HKEY_CURRENT_USER\Software\Classes\PowerPoint.Show.12\shell\ExportPptImages]
-@="导出PPT图片"
-"Icon"="\"C:\\Program Files\\PPTXImageExporter\\PPTXImageExporter.exe\""
+[HKEY_CURRENT_USER\Software\Classes\PowerPoint.Show.12\shell\ExportPptMedia]
+@="Export PPTX Media"
+"Icon"="\"C:\\Program Files\\PPTXMediaExporter\\PPTXMediaExporterCLI.exe\""
 
-[HKEY_CURRENT_USER\Software\Classes\PowerPoint.Show.12\shell\ExportPptImages\command]
-@="\"C:\\Program Files\\PPTXImageExporter\\PPTXImageExporter.exe\" \"%1\""
+[HKEY_CURRENT_USER\Software\Classes\PowerPoint.Show.12\shell\ExportPptMedia\command]
+@="\"C:\\Program Files\\PPTXMediaExporter\\PPTXMediaExporterCLI.exe\" \"%1\""

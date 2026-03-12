@@ -10,9 +10,9 @@ python -m pip install --upgrade pip
 pip install pyinstaller
 rmdir /S /Q dist >nul 2>nul
 rmdir /S /Q build >nul 2>nul
-pyinstaller PPTXImageExporterCLI.spec --noconfirm
+pyinstaller PPTXMediaExporterCLI.spec --noconfirm
 
 echo.
 echo Build complete:
-echo   dist\PPTXImageExporterCLI\
+echo   dist\PPTXMediaExporterCLI\
 endlocal

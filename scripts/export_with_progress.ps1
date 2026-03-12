@@ -1,18 +1,20 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$PptxPath
+    [string]$PptxPath,
+    [ValidateSet("all", "image", "video", "audio")]
+    [string]$Kind = "all"
 )
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
 $appDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$cliExe = Join-Path $appDir "PPTXImageExporterCLI.exe"
+$cliExe = Join-Path $appDir "PPTXMediaExporterCLI.exe"
 
 if (-not (Test-Path -LiteralPath $cliExe)) {
     [System.Windows.Forms.MessageBox]::Show(
         "CLI executable not found:`n$cliExe",
-        "Export PPT Images",
+        "PPTXMediaExporter",
         [System.Windows.Forms.MessageBoxButtons]::OK,
         [System.Windows.Forms.MessageBoxIcon]::Error
     ) | Out-Null
@@ -24,7 +26,7 @@ try {
 } catch {
     [System.Windows.Forms.MessageBox]::Show(
         "PPTX file not found:`n$PptxPath",
-        "Export PPT Images",
+        "PPTXMediaExporter",
         [System.Windows.Forms.MessageBoxButtons]::OK,
         [System.Windows.Forms.MessageBoxIcon]::Error
     ) | Out-Null
@@ -32,14 +34,20 @@ try {
 }
 
 $pptxItem = Get-Item -LiteralPath $resolvedPptx
-$outputDir = Join-Path $pptxItem.DirectoryName ($pptxItem.BaseName + "_exported_images")
+$outputDir = Join-Path $pptxItem.DirectoryName ($pptxItem.BaseName + "_exported_media")
 
 $stdoutPath = Join-Path $env:TEMP "pptx_export_stdout.log"
 $stderrPath = Join-Path $env:TEMP "pptx_export_stderr.log"
+$kindLabel = switch ($Kind) {
+    "image" { "images" }
+    "video" { "videos" }
+    "audio" { "audio" }
+    default { "all media" }
+}
 
 $startInfo = New-Object System.Diagnostics.ProcessStartInfo
 $startInfo.FileName = $cliExe
-$startInfo.Arguments = '"' + $resolvedPptx + '"'
+$startInfo.Arguments = ('"' + $resolvedPptx + '" --kind ' + $Kind)
 $startInfo.UseShellExecute = $false
 $startInfo.RedirectStandardOutput = $true
 $startInfo.RedirectStandardError = $true
@@ -49,7 +57,7 @@ $process = New-Object System.Diagnostics.Process
 $process.StartInfo = $startInfo
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Export PPT Images"
+$form.Text = "PPTXMediaExporter"
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedDialog"
 $form.MaximizeBox = $false
@@ -60,7 +68,7 @@ $form.TopMost = $true
 $label = New-Object System.Windows.Forms.Label
 $label.AutoSize = $false
 $label.TextAlign = "MiddleLeft"
-$label.Text = "Exporting images, please wait..."
+$label.Text = "Exporting $kindLabel, please wait..."
 $label.Location = New-Object System.Drawing.Point(18, 14)
 $label.Size = New-Object System.Drawing.Size(324, 20)
 

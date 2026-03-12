@@ -1,19 +1,19 @@
 @echo off
 setlocal
 
-set "APP_EXE=%~dp0..\dist\PPTXImageExporter.exe"
+set "APP_EXE=%~dp0..\dist\PPTXMediaExporterCLI\PPTXMediaExporterCLI.exe"
 for %%I in ("%APP_EXE%") do set "APP_EXE=%%~fI"
 
 if not exist "%APP_EXE%" (
     echo Cannot find:
     echo   %APP_EXE%
-    echo Build the GUI exe first, or edit this script to point to your installed path.
+    echo Build the CLI package first, or edit this script to point to your installed path.
     exit /b 1
 )
 
-reg add "HKCU\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptImages" /ve /d "???PPT???" /f
-reg add "HKCU\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptImages" /v "Icon" /d "\"%APP_EXE%\"" /f
-reg add "HKCU\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptImages\command" /ve /d "\"%APP_EXE%\" \"%%1\"" /f
+reg add "HKCU\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptMedia" /ve /d "Export PPTX Media" /f
+reg add "HKCU\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptMedia" /v "Icon" /d "\"%APP_EXE%\"" /f
+reg add "HKCU\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptMedia\command" /ve /d "\"%APP_EXE%\" \"%%1\"" /f
 
 echo.
 echo Context menu installed for .pptx

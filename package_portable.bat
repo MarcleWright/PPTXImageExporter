@@ -2,10 +2,10 @@
 setlocal
 
 set "ROOT_DIR=%~dp0"
-set "CLI_DIR=%ROOT_DIR%dist\PPTXImageExporterCLI"
-set "CLI_EXE=%CLI_DIR%\PPTXImageExporterCLI.exe"
-set "PACKAGE_DIR=%ROOT_DIR%release\PPTXImageExporterPortable"
-set "ZIP_PATH=%ROOT_DIR%release\PPTXImageExporterPortable.zip"
+set "CLI_DIR=%ROOT_DIR%dist\PPTXMediaExporterCLI"
+set "CLI_EXE=%CLI_DIR%\PPTXMediaExporterCLI.exe"
+set "PACKAGE_DIR=%ROOT_DIR%release\PPTXMediaExporterPortable"
+set "ZIP_PATH=%ROOT_DIR%release\PPTXMediaExporterPortable.zip"
 
 if not exist "%CLI_EXE%" (
     echo Cannot find:
@@ -18,8 +18,9 @@ if exist "%PACKAGE_DIR%" rmdir /S /Q "%PACKAGE_DIR%"
 if not exist "%ROOT_DIR%release" mkdir "%ROOT_DIR%release"
 
 mkdir "%PACKAGE_DIR%"
-xcopy "%CLI_DIR%" "%PACKAGE_DIR%\PPTXImageExporterCLI\" /E /I /Y >nul
+xcopy "%CLI_DIR%" "%PACKAGE_DIR%\PPTXMediaExporterCLI\" /E /I /Y >nul
 copy /Y "%ROOT_DIR%\scripts\export_with_progress.ps1" "%PACKAGE_DIR%\export_with_progress.ps1" >nul
+copy /Y "%ROOT_DIR%\scripts\run_export_kind.bat" "%PACKAGE_DIR%\run_export_kind.bat" >nul
 copy /Y "%ROOT_DIR%\install.bat" "%PACKAGE_DIR%\install.bat" >nul
 copy /Y "%ROOT_DIR%\uninstall.bat" "%PACKAGE_DIR%\uninstall.bat" >nul
 

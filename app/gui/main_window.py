@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from pathlib import Path
 
@@ -61,7 +61,7 @@ class MainWindow(QMainWindow):
 
     def _bind_events(self) -> None:
         self.browse_button.clicked.connect(self._choose_file)
-        self.export_button.clicked.connect(self._export_images)
+        self.export_button.clicked.connect(self._export_media)
 
     def _choose_file(self) -> None:
         file_path, _ = QFileDialog.getOpenFileName(
@@ -77,7 +77,7 @@ class MainWindow(QMainWindow):
         self.log_output.append(message)
         self.log_output.moveCursor(self.log_output.textCursor().MoveOperation.End)
 
-    def _export_images(self) -> None:
+    def _export_media(self) -> None:
         raw_path = self.file_path_edit.text().strip()
         if not raw_path:
             QMessageBox.warning(self, "提示", "请先选择一个 .pptx 文件。")
@@ -88,7 +88,7 @@ class MainWindow(QMainWindow):
         self._append_log("准备开始导出...")
 
         try:
-            result = self._service.export_images(Path(raw_path), log_handler=self._append_log)
+            result = self._service.export_media(Path(raw_path), log_handler=self._append_log)
         except Exception as exc:
             QMessageBox.critical(self, "导出失败", str(exc))
         else:
@@ -97,7 +97,9 @@ class MainWindow(QMainWindow):
                 "导出完成",
                 (
                     f"导出完成。\n\n"
-                    f"导出数量: {result.exported_count}\n"
+                    f"图片数量: {len(result.exported_images)}\n"
+                    f"视频数量: {len(result.exported_videos)}\n"
+                    f"音频数量: {len(result.exported_audio)}\n"
                     f"重复跳过: {result.skipped_duplicates}\n"
                     f"输出目录: {result.output_dir}"
                 ),
