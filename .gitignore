@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+release/
+*.spec.bak
+pptx_export_stdout.log
+pptx_export_stderr.log

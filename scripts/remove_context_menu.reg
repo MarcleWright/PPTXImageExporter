@@ -1,0 +1,4 @@
+Windows Registry Editor Version 5.00
+
+[-HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.pptx\shell\ExportPptImages]
+[-HKEY_CURRENT_USER\Software\Classes\PowerPoint.Show.12\shell\ExportPptImages]
